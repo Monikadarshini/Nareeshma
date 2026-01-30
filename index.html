@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Nareeshma 💙</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.card{
+    background:#e3f2fd;
+    padding:45px;
+    border-radius:25px;
+    text-align:center;
+    width:400px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.4);
+    z-index:2;
+}
+
+h1{
+    color:#0d47a1;
+    font-size:30px;
+}
+
+p{
+    font-size:18px;
+    color:#01579b;
+    line-height:1.7;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:#1976d2;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0d47a1;
+}
+
+#message{
+    margin-top:25px;
+    font-weight:bold;
+    color:#1a237e;
+    font-size:20px;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:#90caf9;
+    font-size:20px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:0;}
+    20%{opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Optional Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>💙 Dear Nareeshma 💙</h1>
+
+    <p>
+        You are precious 🌸<br>
+        You are strong 💪<br>
+        You are capable 🧠<br>
+        You will do AMAZING in your exams 📚✨
+    </p>
+
+    <button onclick="showMessage()">Click For Love & Motivation 💫</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+const messages = [
+"Believe in yourself, Nareeshma 💙",
+"You are stronger than every problem 💪",
+"Your dreams are valid 🌟",
+"You make people proud 😊",
+"Success is chasing you 🚀",
+"You deserve happiness 💖",
+"You are never alone 🤍",
+"Everything will be okay 🌈"
+];
+
+function showMessage(){
+    const random = Math.floor(Math.random() * messages.length);
+    document.getElementById("message").innerText = messages[random];
+}
+
+/* Auto changing message every 5 sec */
+setInterval(showMessage,5000);
+
+/* Floating hearts generator */
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💙";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},6000);
+}
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
